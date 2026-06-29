@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GET206 - Thermodynamics Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1,
+        h2 {
+            text-align: center;
+            color: #1e3c72;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .section {
+            transition: all 0.4s ease;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .disclaimer {
+            background: #fff3cd;
+            border: 2px solid #ffecb5;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            color: #856404;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #334155;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.15);
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(30, 60, 114, 0.25);
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .btn-group button {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .btn-outline {
+            background: #f1f5f9;
+            color: #1e3c72;
+            border: 2px solid #2a5298;
+        }
+        
+        #userInfo {
+            text-align: center;
+            padding: 12px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        #timer {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 2px solid #fecaca;
+        }
+        
+        .question-block {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .option:hover {
+            background: #e2e8f0;
+        }
+        
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        
+        #result {
+            margin-top: 35px;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .fail {
+            background: linear-gradient(135deg, #fecdd3 0%, #fca5a5 100%);
+            color: #991b1b;
+            border: 2px solid #f87171;
+        }
+        
+        .pass-high {
+            background: linear-gradient(135deg, #bbf7d0 0%, #86efac 100%);
+            color: #166534;
+            border: 2px solid #4ade80;
+        }
+        
+        .pass-normal {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+            border: 2px solid #93c5fd;
+        }
+        
+        #reviewSection {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+        
+        .review-item {
+            margin: 18px 0;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+        
+        .correct {
+            background: #ecfccb;
+            border-color: #84cc16;
+        }
+        
+        .incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            font-weight: 600;
+            color: #2a5298;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div id="loginSection" class="section">
+            <h1>GET206 - Thermodynamics Test</h1>
+            <div class="disclaimer">⚠️ NOTE: These are personally generated questions with no ties to any institution.</div>
+            <div class="form-group">
+                <label>Full Name:</label>
+                <input type="text" id="fullName" required>
+            </div>
+            <div class="form-group">
+                <label>Department:</label>
+                <input type="text" id="department" required>
+            </div>
+            <button onclick="startTest()">Start Test</button>
+        </div>
+
+        <div id="testSection" class="section hidden">
+            <h2>Answer All 50 Questions</h2>
+            <div id="userInfo"></div>
+            <div id="timer">Time Left: 01:10:00</div>
+            <div id="questionsWrapper">
+                <form id="testForm">
+                    <div id="questionsContainer"></div>
+                    <button type="button" onclick="calculateScore()">Submit Test</button>
+                </form>
+            </div>
+            <div id="result" class="hidden"></div>
+            <div class="btn-group hidden" id="actionButtons">
+                <button onclick="retryTest()" class="btn-outline">Retry Test</button>
+                <button onclick="toggleReview()" class="btn-secondary">Review Performance</button>
+                <button onclick="sendReportToDeveloper()" class="btn-info">Send Report To Developer</button>
+            </div>
+            <div id="reviewSection" class="hidden"></div>
+        </div>
+
+        <footer>Powered By: GEORGE ADEBAYO KUYINU (BAYOside)</footer>
+    </div>
+
+    <script>
+        // ======================
+        // 👇 THIS IS THE LINE TO UPDATE 👇
+        // ======================
+        const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxm2e1je6NNEGyYK6gNaF-00sTYuM7mnwDtX3K9_CURkejLeIcfpqHLU4Br4fq5";
+        // ======================
+
+        let timeLeft = 70 * 60;
+        let timerInterval;
+        let userAnswers = [];
+        let userName = "",
+            userDept = "",
+            finalScore = 0,
+            finalPercent = 0;
+
+        function startTest() {
+            userName = document.getElementById('fullName').value.trim();
+            userDept = document.getElementById('department').value.trim();
+            if (!userName || !userDept) return alert("Fill all fields!");
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('testSection').classList.remove('hidden');
+            document.getElementById('userInfo').textContent = `👤 ${userName} | 🎓 ${userDept}`;
+            loadQuestions();
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time up!");
+                    calculateScore();
+                    return;
+                }
+                const h = Math.floor(timeLeft / 3600),
+                    m = Math.floor((timeLeft % 3600) / 60),
+                    s = timeLeft % 60;
+                document.getElementById('timer').textContent = `Time Left: ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                timeLeft--;
+            }, 1000);
+        }
+
+        const questions = [{
+            q: "1. Which law of thermodynamics states that energy cannot be created or destroyed?",
+            options: ["A. Zeroth Law", "B. First Law", "C. Second Law", "D. Third Law", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "2. The unit of energy in the SI system is:",
+            options: ["A. Calorie", "B. Joule", "C. Watt", "D. Pascal", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "3. A system that exchanges both energy and matter with its surroundings is called:",
+            options: ["A. Closed system", "B. Isolated system", "C. Open system", "D. Adiabatic system", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "4. If 2000 J of heat is added to a system and it does 800 J of work, the change in internal energy is:",
+            options: ["A. 1200 J", "B. 2800 J", "C. -1200 J", "D. 0 J", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "5. Entropy is a measure of:",
+            options: ["A. Internal energy", "B. Heat content", "C. Disorder or randomness", "D. Temperature", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "6. A process with no heat transfer across the boundary is called:",
+            options: ["A. Isothermal", "B. Adiabatic", "C. Isobaric", "D. Isochoric", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "7. For an ideal gas, the equation PV = mRT is known as:",
+            options: ["A. Boyle’s Law", "B. Charles’s Law", "C. Ideal Gas Equation", "D. Combined Gas Law", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "8. Work done in a constant pressure process is given by:",
+            options: ["A. PΔV", "B. VΔP", "C. ΔU", "D. Q", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "9. The second law of thermodynamics mainly deals with:",
+            options: ["A. Conservation of energy", "B. Direction and quality of energy transfer", "C. Absolute zero temperature", "D. Specific heat values", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "10. If the absolute temperature of a gas doubles at constant volume, its pressure will:",
+            options: ["A. Halve", "B. Remain unchanged", "C. Double", "D. Increase four times", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "11. Which of the following is an intensive property?",
+            options: ["A. Mass", "B. Volume", "C. Density", "D. Total internal energy", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "12. Heat transfer occurring due to direct molecular interaction is:",
+            options: ["A. Conduction", "B. Convection", "C. Radiation", "D. Induction", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "13. A Carnot cycle consists of which processes?",
+            options: ["A. 2 isothermal + 2 adiabatic", "B. 2 constant pressure + 2 constant volume", "C. 2 isothermal + 2 constant pressure", "D. 2 adiabatic + 2 constant volume", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "14. Thermal efficiency of a heat engine is defined as:",
+            options: ["A. Work output / Heat input", "B. Heat rejected / Heat input", "C. Work output / Heat rejected", "D. Heat input / Work output", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "15. Calculate work done when volume changes from 2 m³ to 5 m³ at constant pressure of 100 kPa:",
+            options: ["A. 200 kJ", "B. 300 kJ", "C. 500 kJ", "D. 100 kJ", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "16. Absolute zero temperature corresponds to:",
+            options: ["A. 0°C", "B. 273 K", "C. -273.15°C", "D. 100 K", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "17. The ratio of specific heats Cp/Cv is denoted by the symbol:",
+            options: ["A. γ", "B. R", "C. k", "D. Z", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "18. For an ideal gas, internal energy depends only on:",
+            options: ["A. Pressure", "B. Volume", "C. Temperature", "D. Entropy", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "19. A process that begins and ends at the same thermodynamic state is called:",
+            options: ["A. Adiabatic", "B. Cyclic", "C. Reversible", "D. Irreversible", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "20. If heat supplied Q = 500 J and work done W = 500 J, the change in internal energy ΔU is:",
+            options: ["A. 1000 J", "B. 0 J", "C. -500 J", "D. 500 J", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "21. Which law introduces the concept of temperature equilibrium?",
+            options: ["A. Zeroth Law", "B. First Law", "C. Second Law", "D. Third Law", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "22. 1 kilocalorie (kcal) is approximately equal to:",
+            options: ["A. 4.186 J", "B. 4186 J", "C. 1000 J", "D. 2500 J", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "23. In an isothermal process for an ideal gas:",
+            options: ["A. ΔU = 0", "B. W = 0", "C. Q = 0", "D. ΔP = 0", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "24. Maximum possible efficiency of a heat engine operating between 300 K and 600 K is:",
+            options: ["A. 25%", "B. 50%", "C. 75%", "D. 100%", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "25. Entropy change for a reversible process is given by:",
+            options: ["A. ΔS = Q/T", "B. ΔS = T/Q", "C. ΔS = 0", "D. ΔS = Q × T", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "26. Which of the following is NOT a thermodynamic property?",
+            options: ["A. Pressure", "B. Heat", "C. Temperature", "D. Volume", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "27. For a closed system, which statement is always true?",
+            options: ["A. Mass remains constant", "B. Energy remains constant", "C. Volume remains constant", "D. Pressure remains constant", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "28. Specific heat at constant volume Cv for a monatomic ideal gas is:",
+            options: ["A. 3R/2", "B. 5R/2", "C. 7R/2", "D. R", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "29. Work done during free expansion of a gas is:",
+            options: ["A. Positive", "B. Negative", "C. Zero", "D. Maximum possible", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "30. If pressure of an ideal gas increases at constant temperature, its volume will:",
+            options: ["A. Increase", "B. Decrease", "C. Remain the same", "D. Become zero", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "31. A property whose value depends on the mass of the system is called:",
+            options: ["A. Extensive property", "B. Intensive property", "C. Specific property", "D. Molar property", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "32. The relation PV^γ = constant applies to which process?",
+            options: ["A. Isothermal", "B. Adiabatic reversible", "C. Isobaric", "D. Isochoric", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "33. Heat transfer that occurs through electromagnetic waves is:",
+            options: ["A. Conduction", "B. Convection", "C. Radiation", "D. Diffusion", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "34. The working principle of a refrigerator is based on:",
+            options: ["A. Zeroth Law", "B. First Law", "C. Second Law", "D. Third Law", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "35. Calculate heat required to raise 1 kg of water from 25°C to 75°C (Cp = 4.186 kJ/kg·K):",
+            options: ["A. 209.3 kJ", "B. 418.6 kJ", "C. 104.6 kJ", "D. 500 kJ", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "36. The third law of thermodynamics states that entropy approaches zero at:",
+            options: ["A. 0°C", "B. 0 K", "C. 100 K", "D. 273 K", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "37. Enthalpy of a system is defined as:",
+            options: ["A. U + PV", "B. U - PV", "C. Q + W", "D. P + V", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "38. In an isochoric process, work done is:",
+            options: ["A. Maximum", "B. Minimum", "C. Zero", "D. Positive", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "39. Efficiency of a Carnot engine operating between 100°C and 20°C is approximately:",
+            options: ["A. 21.4%", "B. 50%", "C. 78.6%", "D. 10%", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "40. The relation ΔH = Q holds true for which process?",
+            options: ["A. Constant volume", "B. Constant pressure", "C. Adiabatic", "D. Isothermal", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "41. According to the second law, total entropy of the universe always:",
+            options: ["A. Decreases", "B. Increases or remains constant", "C. Remains constant", "D. Becomes zero", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "42. 1 bar pressure is equivalent to:",
+            options: ["A. 100 Pa", "B. 1000 Pa", "C. 100,000 Pa", "D. 10,000 Pa", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "43. Work output from a reversible process is ______ compared to an irreversible process between same states:",
+            options: ["A. Less", "B. More", "C. Equal", "D. Half", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "44. If ΔU = 500 J and Δ(PV) = 100 J, the change in enthalpy ΔH is:",
+            options: ["A. 400 J", "B. 600 J", "C. 500 J", "D. 100 J", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "45. A gas at 27°C and 1 atm is heated to 327°C at constant volume. Its new pressure is:",
+            options: ["A. 0.5 atm", "B. 1 atm", "C. 2 atm", "D. 3 atm", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "46. Which of the following is a path function?",
+            options: ["A. Pressure", "B. Volume", "C. Heat", "D. Temperature", "E. None Of The Above"],
+            answer: "C"
+        }, {
+            q: "47. The maximum useful work obtainable from a system is called:",
+            options: ["A. Exergy", "B. Available energy", "C. Bound energy", "D. Both A and B", "E. None Of The Above"],
+            answer: "D"
+        }, {
+            q: "48. During a throttling process, which property remains constant?",
+            options: ["A. Internal energy", "B. Enthalpy", "C. Entropy", "D. Temperature", "E. None Of The Above"],
+            answer: "B"
+        }, {
+            q: "49. If Cp = 1.005 kJ/kg·K and γ = 1.4, then Cv is:",
+            options: ["A. 0.718 kJ/kg·K", "B. 1.407 kJ/kg·K", "C. 2.405 kJ/kg·K", "D. 0.502 kJ/kg·K", "E. None Of The Above"],
+            answer: "A"
+        }, {
+            q: "50. The condition for a process to be spontaneous at constant temperature and pressure is:",
+            options: ["A. ΔS > 0", "B. ΔG < 0", "C. ΔH < 0", "D. ΔU > 0", "E. None Of The Above"],
+            answer: "B"
+        }];
+
+        function loadQuestions() {
+            const c = document.getElementById('questionsContainer');
+            c.innerHTML = "";
+            questions.forEach((q, i) => {
+                        const div = document.createElement('div');
+                        div.className = "question-block";
+                        div.innerHTML = `<p>${q.q}</p><div class="options">${q.options.map(o=>`<label class="option"><input type="radio" name="q${i}" value="${o[0]}"> ${o}</label>`).join('')}</div>`;
+        c.appendChild(div);
+    });
+}
+
+function calculateScore() {
+    clearInterval(timerInterval); finalScore = 0; userAnswers = [];
+    questions.forEach((q,i) => {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        const ans = sel ? sel.value : "No answer";
+        userAnswers.push({q:q.q, user:ans, correct:q.answer, ok:ans===q.answer});
+        if (ans===q.answer) finalScore++;
+    });
+    finalPercent = (finalScore/50)*100;
+
+    document.getElementById('questionsWrapper').classList.add('hidden');
+    document.getElementById('timer').classList.add('hidden');
+    const res = document.getElementById('result'); res.classList.remove('hidden');
+    res.className = finalPercent<50?"fail":finalPercent>=80?"pass-high":"pass-normal";
+    res.innerHTML = finalPercent<50?`⚠️ Bro you're cooked ⚠️<br>Score: ${finalScore}/50 | ${finalPercent.toFixed(1)}%`:
+                    finalPercent>=80?`✅✅ Scholaaarrrrrrrrrr!! ✅✅<br>Score: ${finalScore}/50 | ${finalPercent.toFixed(1)}%`:
+                    `🎉 Good Job! 🎉<br>Score: ${finalScore}/50 | ${finalPercent.toFixed(1)}%`;
+    document.getElementById('actionButtons').classList.remove('hidden');
+
+    saveResultToSheet();
+}
+
+function saveResultToSheet() {
+    if (!SHEET_API_URL || SHEET_API_URL === "PASTE_YOUR_GOOGLE_WEB_APP_URL_HERE") return;
+    const data = {
+        name: userName,
+        department: userDept,
+        score: finalScore,
+        percentage: finalPercent.toFixed(1),
+        date: new Date().toLocaleString(),
+        answers: JSON.stringify(userAnswers)
+    };
+    fetch(SHEET_API_URL, {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({data})
+    }).catch(err=>console.log("Saved locally only"));
+}
+
+function toggleReview() {
+    const r = document.getElementById('reviewSection');
+    if (r.classList.contains('hidden')) {
+        r.classList.remove('hidden'); r.innerHTML = "<h3>📝 Your Performance Review</h3>";
+        userAnswers.forEach((a,i)=>{
+            const div = document.createElement('div'); div.className = `review-item ${a.ok?'correct':'incorrect'}`;
+            div.innerHTML = `<p><strong>Q${i+1}: ${a.q}</strong></p><p>Your Answer: ${a.user}</p><p>Correct Answer: ${a.correct}</p>`;
+            r.appendChild(div);
+        });
+    } else r.classList.add('hidden');
+}
+
+function retryTest() {
+    timeLeft = 70 * 60;
+    document.getElementById('questionsWrapper').classList.remove('hidden');
+    document.getElementById('timer').classList.remove('hidden');
+    document.getElementById('result').classList.add('hidden');
+    document.getElementById('actionButtons').classList.add('hidden');
+    document.getElementById('reviewSection').classList.add('hidden');
+    loadQuestions(); startTimer(); window.scrollTo({top:0});
+}
+
+function sendReportToDeveloper() {
+    const reportText = `GET206 TEST REPORT
+--------------------------------------------------
+Name: ${userName}
+Department: ${userDept}
+Score: ${finalScore} / 50
+Percentage: ${finalPercent.toFixed(1)}%
+Date & Time: ${new Date().toLocaleString()}
+
+--- DETAILED ANSWERS ---
+${userAnswers.map((ans, i) => 
+`Q${i+1}: ${ans.q}
+Your Answer: ${ans.user} | Correct Answer: ${ans.correct} | ${ans.isCorrect ? "✅ Correct" : "❌ Wrong"}
+--------------------------------------------------`
+).join("\n\n")}
+    `.trim();
+
+    const yourEmail = "georgeadebayo84@gmail.com";
+    const subject = encodeURIComponent(`GET206 Test Result - ${userName}`);
+    const body = encodeURIComponent(reportText);
+    
+    window.open(`mailto:${yourEmail}?subject=${subject}&body=${body}`);
+}
+    </script>
+
+</body>
+
+</html>
